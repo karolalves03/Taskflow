@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow: organize tarefas, prioridades e produtividade em um só lugar.">
+  <title>TaskFlow | Gestão de tarefas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="TaskFlow página inicial">
+        <span class="brand-mark">T</span><span>taskflow</span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="all"><span class="nav-icon">▦</span> Visão geral</button>
+        <button class="nav-item" data-view="today"><span class="nav-icon">◷</span> Hoje</button>
+        <button class="nav-item" data-view="pending"><span class="nav-icon">◌</span> Pendentes</button>
+        <button class="nav-item" data-view="completed"><span class="nav-icon">✓</span> Concluídas</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-icon">✦</span>
+          <strong>Um passo de cada vez.</strong>
+          <p>Pequenas tarefas concluídas geram grandes resultados.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">U</div>
+          <div><strong>Meu espaço</strong><small>Plano pessoal</small></div>
+          <span class="profile-more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="page-label">Visão geral</strong></div>
+        <div class="topbar-right"><span class="today-label" id="today-label"></span><div class="top-avatar">U</div></div>
+      </header>
+
+      <section class="page-heading">
+        <div class="welcome-copy">
+          <p class="eyebrow">SEU ESPAÇO DE PRODUTIVIDADE</p>
+          <div class="greeting-line">
+            <h1 id="greeting">Bom dia</h1>
+            <span class="greeting-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" role="presentation">
+                <path d="M20 4.5 23.6 15l10.5 3.6-10.5 3.6L20 32.7l-3.6-10.5L5.9 18.6 16.4 15 20 4.5Z" fill="currentColor"/>
+                <circle cx="31.5" cy="8.5" r="2.5" fill="currentColor" opacity=".55"/>
+              </svg>
+            </span>
+          </div>
+          <p class="subtitle">Que bom ter você por aqui. Organize suas prioridades e acompanhe seu progresso.</p>
+        </div>
+        <button class="primary-button" id="open-modal"><span>＋</span> Nova tarefa</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Resumo das tarefas">
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">Total de tarefas</span><span class="stat-icon purple">▦</span></div>
+          <strong class="stat-value" id="total-count">0</strong>
+          <span class="stat-foot">Tarefas cadastradas</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">Pendentes</span><span class="stat-icon amber">◷</span></div>
+          <strong class="stat-value" id="pending-count">0</strong>
+          <span class="stat-foot">Aguardando início</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">Em andamento</span><span class="stat-icon blue">↗</span></div>
+          <strong class="stat-value" id="progress-count">0</strong>
+          <span class="stat-foot">Em execução</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">Concluídas</span><span class="stat-icon green">✓</span></div>
+          <strong class="stat-value" id="completed-count">0</strong>
+          <span class="stat-foot">Finalizadas com sucesso</span>
+        </article>
+      </section>
+
+      <section class="task-panel">
+        <div class="panel-heading">
+          <div><h2 id="list-title">Minhas tarefas</h2><p>Visualize e gerencie suas atividades.</p></div>
+          <div class="task-controls">
+            <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Buscar tarefa..." aria-label="Buscar tarefa"></label>
+            <select id="priority-filter" aria-label="Filtrar por prioridade">
+              <option value="all">Todas as prioridades</option>
+              <option value="alta">Alta prioridade</option>
+              <option value="media">Média prioridade</option>
+              <option value="baixa">Baixa prioridade</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-header">
+          <span>TAREFA</span><span>PRIORIDADE</span><span>DATA</span><span>STATUS</span><span></span>
+        </div>
+        <div id="tasks-list" class="tasks-list" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state">
+          <div class="empty-illustration">✓</div>
+          <h3>Nenhuma tarefa por aqui</h3>
+          <p>Adicione uma tarefa ou ajuste os filtros para ver seus resultados.</p>
+          <button class="text-button" id="empty-add">＋ Criar primeira tarefa</button>
+        </div>
+        <div class="panel-footer"><span id="result-count">0 tarefas</span><span>Seus dados ficam salvos neste navegador</span></div>
+      </section>
+
+      <footer class="app-footer">TaskFlow <span>•</span> Organize o trabalho. Valorize o progresso.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="task-modal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading">
+        <div><p class="eyebrow">ORGANIZE SUA ROTINA</p><h2 id="modal-title">Nova tarefa</h2></div>
+        <button class="close-button" id="close-modal" aria-label="Fechar">×</button>
+      </div>
+      <form id="task-form">
+        <label class="field-label" for="task-title">Nome da tarefa</label>
+        <input class="form-control" id="task-title" name="title" type="text" maxlength="80" placeholder="Ex.: Finalizar relatório mensal" required>
+        <label class="field-label" for="task-description">Descrição <span>(opcional)</span></label>
+        <textarea class="form-control" id="task-description" name="description" rows="3" maxlength="240" placeholder="Adicione detalhes sobre esta tarefa..."></textarea>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="field-label" for="task-priority">Prioridade</label>
+            <select class="form-control" id="task-priority" name="priority">
+              <option value="baixa">Baixa</option><option value="media" selected>Média</option><option value="alta">Alta</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="task-date">Prazo</label>
+            <input class="form-control" id="task-date" name="dueDate" type="date">
+          </div>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancel-modal">Cancelar</button><button type="submit" class="primary-button" id="save-task">Salvar tarefa</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop confirmation-backdrop" id="retroactive-modal" aria-hidden="true">
+    <section class="modal confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="retroactive-title" aria-describedby="retroactive-description">
+      <div class="confirmation-icon" aria-hidden="true">!</div>
+      <div class="confirmation-heading">
+        <p class="eyebrow">CONFIRMAÇÃO DE PRAZO</p>
+        <h2 id="retroactive-title">Essa tarefa já deveria ter sido feita?</h2>
+      </div>
+      <p class="confirmation-message" id="retroactive-description">A data escolhida está no passado. Se continuar, a tarefa será criada como <strong>pendente</strong> e também ficará identificada como <strong>vencida</strong>. Deseja prosseguir?</p>
+      <div class="modal-actions">
+        <button type="button" class="secondary-button" id="cancel-retroactive">Voltar e revisar</button>
+        <button type="button" class="primary-button" id="confirm-retroactive">Sim, criar tarefa</button>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
